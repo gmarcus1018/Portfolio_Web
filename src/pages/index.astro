@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../config';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title={SITE.name} description={`${SITE.name} — ${SITE.tagline}`}>
+  <div class="container">
+    <section class="intro">
+      <div class="section-label">// hello</div>
+      <h1>Grace Marcus</h1>
+      <p class="role mono">Hardware &amp; Embedded Engineer</p>
+      <p class="bio">
+        Computer engineering graduate (RIT) with hands-on experience across PCB design, FPGA work, and embedded systems.
+        Clearance-eligible from prior defense work. Currently looking for hardware/embedded roles in defense and government sectors.
+      </p>
+      <div class="cta mono">
+        <a href="/projects/">→ projects</a>
+        <a href="/about/">→ about</a>
+        <a href="/resume/">→ resume</a>
+      </div>
+    </section>
+
+    <section class="projects-section">
+      <div class="section-label">// selected work</div>
+      <h2>Projects</h2>
+      <div class="project-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro { margin-bottom: 80px; }
+  .role {
+    font-size: 14px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin: 8px 0 24px;
+  }
+  .bio {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    max-width: 60ch;
+    margin-bottom: 32px;
+  }
+  .cta { display: flex; gap: 24px; font-size: 14px; }
+  .cta a { color: var(--accent); text-decoration: none; }
+  .cta a:hover { text-decoration: underline; }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 720px) {
+    .project-grid { grid-template-columns: 1fr; }
+    .cta { flex-direction: column; gap: 8px; }
+  }
+</style>

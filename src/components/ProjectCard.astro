@@ -1,0 +1,72 @@
+---
+// ProjectCard.astro — preview card used on the homepage and projects index.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { data, slug } = project;
+---
+<a class="card" href={`/projects/${slug}/`}>
+  <div class="meta mono">
+    <span class="num">PROJECT_{data.projectNumber}</span>
+    <span class="discipline">{data.discipline}</span>
+  </div>
+  <h3>{data.title}</h3>
+  <p class="dim">{data.tagline}</p>
+  <div class="tags mono">
+    {data.tags.slice(0, 4).map((tag) => <span class="tag">{tag}</span>)}
+  </div>
+</a>
+
+<style>
+  .card {
+    display: block;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dimmer);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .meta .num { color: var(--accent); }
+  h3 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+  p.dim {
+    font-size: 14px;
+    margin-bottom: 16px;
+    color: var(--text-dim);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .tag {
+    padding: 3px 8px;
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-dim);
+  }
+</style>

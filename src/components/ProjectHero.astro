@@ -1,0 +1,121 @@
+---
+// ProjectHero.astro — top-of-page block on every project page.
+// Renders: project number badge, status badge, scope badge, title, tagline, tag row, hero image.
+interface Props {
+  title: string;
+  tagline: string;
+  projectNumber: string;
+  status: string;
+  statusKind?: 'active' | 'complete' | 'archived';
+  scope: string;
+  tags: string[];
+  /** Path to hero image. If absent, renders a placeholder block. */
+  heroImage?: string;
+  heroAlt?: string;
+}
+const {
+  title,
+  tagline,
+  projectNumber,
+  status,
+  statusKind = 'complete',
+  scope,
+  tags,
+  heroImage,
+  heroAlt = '',
+} = Astro.props;
+---
+<div class="hero">
+  <div class="hero-image">
+    {heroImage
+      ? <img src={heroImage} alt={heroAlt} />
+      : <span class="placeholder">[ render placeholder — board image goes here ]</span>}
+  </div>
+  <div class="hero-meta">
+    <div class="status-row">
+      <span class="badge mono">PROJECT_{projectNumber}</span>
+      <span class={`badge status mono ${statusKind}`}>{status.toUpperCase()}</span>
+      <span class="badge mono">{scope.toUpperCase()}</span>
+    </div>
+    <h1>{title}</h1>
+    <p class="tagline">{tagline}</p>
+    <div class="tags">
+      {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .hero {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+  .hero-image {
+    height: 380px;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(88, 166, 255, 0.15), transparent 60%),
+      radial-gradient(circle at 70% 60%, rgba(240, 136, 62, 0.10), transparent 60%),
+      linear-gradient(135deg, #1c2128 0%, #0d1117 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+  .placeholder {
+    color: var(--text-dimmer);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .hero-meta { padding: 32px; }
+
+  .status-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+  }
+  .badge.status { border-color: var(--accent-warm); color: var(--accent-warm); }
+  .badge.status::before { content: '● '; }
+  .badge.status.complete { border-color: var(--accent-green); color: var(--accent-green); }
+  .badge.status.archived { border-color: var(--border-bright); color: var(--text-dim); }
+
+  .tagline {
+    font-size: 18px;
+    color: var(--text-dim);
+    margin: 12px 0 24px;
+    max-width: 60ch;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .tag {
+    padding: 4px 10px;
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 720px) {
+    .hero-image { height: 240px; }
+    .hero-meta { padding: 24px 20px; }
+  }
+</style>

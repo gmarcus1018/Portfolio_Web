@@ -1,0 +1,30 @@
+---
+// ProjectLayout.astro
+// The wrapper applied to every project page. Renders the hero from frontmatter,
+// then a <slot /> for the MDX body content.
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ProjectHero from '../components/ProjectHero.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { data, slug } = project;
+---
+<BaseLayout title={data.title} description={data.description}>
+  <div class="container">
+    <Breadcrumb current={slug} />
+    <ProjectHero
+      title={data.title}
+      tagline={data.tagline}
+      projectNumber={data.projectNumber}
+      status={data.status}
+      statusKind={data.statusKind}
+      scope={data.scope}
+      tags={data.tags}
+    />
+    <slot />
+  </div>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+---
+<BaseLayout title="Resume" description="Resume of Grace Marcus — hardware and embedded engineer.">
+  <div class="container">
+    <div class="section-label">// resume</div>
+    <h1>Resume</h1>
+
+    <p style="margin-top: 24px; color: var(--text-dim);">
+      <em>[Stub — HTML version of the resume will go here. For now you can download the PDF.]</em>
+    </p>
+
+    <div style="margin-top: 32px;">
+      <a class="download" href={SITE.resumeUrl}>↓ Download resume.pdf</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .download {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--bg-elev);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .download:hover {
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+  }
+</style>

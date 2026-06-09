@@ -1,0 +1,54 @@
+---
+// Nav.astro — sticky site nav.
+import { SITE, NAV } from '../config';
+---
+<nav class="site-nav">
+  <a href="/" class="brand">{SITE.brand}</a>
+  <ul>
+    {NAV.map((item) => (
+      <li><a href={item.href}>{item.label}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .site-nav {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(13, 17, 23, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .brand {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand::before { content: '> '; color: var(--accent-green); }
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+  }
+  ul a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  ul a:hover { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 540px) {
+    .site-nav { padding: 14px 20px; }
+    ul { gap: 14px; font-size: 12px; }
+  }
+</style>

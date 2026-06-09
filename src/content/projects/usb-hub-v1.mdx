@@ -1,0 +1,107 @@
+---
+title: "USB 2.0 Four-Port Hub"
+tagline: "A compact, four-port USB 2.0 hub designed from spec to silicon — solo."
+summary: "End-to-end PCB design: schematic, 4-layer layout with controlled-impedance differential routing, ESD protection, vendor management, and a 3D-printed enclosure."
+
+order: 1
+featured: true
+discipline: "Hardware"
+
+projectNumber: "01"
+status: "v1.0 — In fabrication"
+statusKind: "active"
+scope: "Solo"
+
+tags:
+  - "KiCad"
+  - "4-layer PCB"
+  - "USB 2.0"
+  - "Diff Pair Routing"
+  - "96Ω Controlled Impedance"
+  - "DFM"
+  - "FreeCAD"
+
+description: "A four-port USB 2.0 hub designed end-to-end in KiCad — 4-layer PCB with 96Ω controlled-impedance differential routing, ESD protection, and a 3D-printed enclosure."
+---
+
+import Section from '../../components/Section.astro';
+import HighlightGrid from '../../components/HighlightGrid.astro';
+import Callout from '../../components/Callout.astro';
+import ViewerGrid from '../../components/ViewerGrid.astro';
+import Viewer from '../../components/Viewer.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FilesList from '../../components/FilesList.astro';
+
+<Section label="summary" title="Overview">
+A four-port USB 2.0 hub built around the **[Controller IC]** in a compact form factor, intended as a portable demonstrator I can hand to interviewers. I owned the entire design cycle — requirements, part selection, schematic capture, 4-layer PCB layout with 96Ω controlled-impedance differential routing, ESD protection, vendor management, and a 3D-printed enclosure designed in FreeCAD.
+</Section>
+
+<Section label="engineering highlights" title="Design Decisions">
+  <HighlightGrid items={[
+    {
+      num: "01",
+      title: "Differential Pair Routing",
+      body: "96Ω controlled impedance across four USB 2.0 differential pairs. Length-matched with serpentines, referenced to solid ground throughout to maintain return path integrity."
+    },
+    {
+      num: "02",
+      title: "ESD Protection",
+      body: "Low-capacitance TVS diode arrays placed within 5mm of every downstream port — protection that doesn't degrade the high-speed signals it's protecting."
+    },
+    {
+      num: "03",
+      title: "Passive Selection Tradeoff",
+      body: "Switched from reference-design X7R to X5R caps in 0402 — a deliberate tradeoff for the operating temp range of a personal demonstrator. (Discussed below.)"
+    },
+    {
+      num: "04",
+      title: "Layer Stackup",
+      body: "4 layers: signal / GND / PWR / signal. Diff pairs referenced to solid ground throughout. The only honest choice once impedance was non-negotiable."
+    },
+  ]} />
+
+  <Callout label="Note — engineering judgment">
+    The reference design specifies X7R dielectric for stability across the automotive temperature range. For a demonstrator that lives at room temperature, X5R provides the capacitance density I needed in 0402 — a deliberate tradeoff between margin and form factor, not a shortcut.
+  </Callout>
+</Section>
+
+<Section label="interactive" title="Schematic & Board">
+  <p class="dim">Pan, zoom, and inspect the actual design files below.</p>
+
+  <ViewerGrid columns={2}>
+    <Viewer label="KiCanvas — Schematic" />
+    <Viewer label="KiCanvas — PCB Layout" />
+  </ViewerGrid>
+
+  <div style="margin-top: 16px;">
+    <Viewer label="3D Board Render" height={360} />
+  </div>
+</Section>
+
+<Section label="specifications" title="Specs">
+  <SpecTable specs={[
+    ["USB standard", "USB 2.0 High-Speed (480 Mbps)"],
+    ["Downstream ports", "4"],
+    ["Layers", "4 (signal / GND / PWR / signal)"],
+    ["Differential impedance", "96Ω ±10%"],
+    ["Per-port current", "500 mA"],
+    ["Tooling", "KiCad 8.x, FreeCAD"],
+    ["Status", "v1.0 in fabrication"],
+  ]} />
+</Section>
+
+<Section label="downloads" title="Files">
+  <FilesList items={[
+    { name: "schematic.pdf", size: "—", href: "#" },
+    { name: "bom.csv", size: "—", href: "#" },
+    { name: "github.com/gracemarcus1018-blip/usb-hub →", size: "repo", href: "https://github.com/gracemarcus1018-blip", external: true },
+  ]} />
+</Section>
+
+<Section label="next" title="What's Next">
+Once v1.0 returns from fab and assembly, I plan to:
+
+- Bench-test the design (eye diagrams on the differential pairs, current consumption, thermal behavior under sustained load on all four ports).
+- Finalize the FreeCAD enclosure based on real-board dimensions and tolerances.
+- Publish a v1.1 design log with measured results and any layout revisions.
+</Section>

@@ -1,0 +1,54 @@
+---
+// FilesList.astro — downloadable files / external links.
+// Usage:
+//   <FilesList items={[
+//     { name: 'schematic.pdf', size: '312 KB', href: '/files/usb-hub-schematic.pdf' },
+//     { name: 'github.com/grace/usb-hub →', size: 'repo', href: 'https://github.com/...' , external: true },
+//   ]} />
+interface FileItem {
+  name: string;
+  size: string;
+  href: string;
+  external?: boolean;
+}
+interface Props {
+  items: FileItem[];
+}
+const { items } = Astro.props;
+---
+<ul class="files-list">
+  {items.map((item) => (
+    <li>
+      <a
+        href={item.href}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noopener noreferrer' : undefined}
+      >{item.name}</a>
+      <span class="size">{item.size}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .files-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    padding: 14px 16px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  li:hover { border-color: var(--accent); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .size { color: var(--text-dimmer); font-size: 12px; }
+</style>

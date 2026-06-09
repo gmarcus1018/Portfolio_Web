@@ -1,0 +1,19 @@
+---
+// Section.astro — wrapper for a labeled section with consistent spacing.
+// Usage:
+//   <Section label="summary" title="Overview">
+//     <p>...</p>
+//   </Section>
+interface Props {
+  /** lowercase tag like "summary", "engineering highlights" */
+  label: string;
+  /** big heading shown below the label */
+  title?: string;
+}
+const { label, title } = Astro.props;
+---
+<section>
+  <div class="section-label">// {label}</div>
+  {title && <h2>{title}</h2>}
+  <slot />
+</section>

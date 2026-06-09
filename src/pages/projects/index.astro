@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Projects" description="Hardware, digital design, and mechanical engineering projects by Grace Marcus.">
+  <div class="container">
+    <div class="section-label">// projects</div>
+    <h1>Projects</h1>
+    <p class="lede">Selected hardware, FPGA, and CAD work — each page documents the design decisions, tradeoffs, and outcomes.</p>
+
+    <div class="project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 60ch;
+    margin: 16px 0 40px;
+  }
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 720px) {
+    .project-grid { grid-template-columns: 1fr; }
+  }
+</style>

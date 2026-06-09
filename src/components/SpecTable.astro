@@ -1,0 +1,39 @@
+---
+// SpecTable.astro — clean key/value spec table.
+// Usage:
+//   <SpecTable specs={[
+//     ['USB standard', 'USB 2.0 High-Speed'],
+//     ['Layers', '4'],
+//   ]} />
+interface Props {
+  specs: [string, string][];
+}
+const { specs } = Astro.props;
+---
+<table class="spec-table mono">
+  <tbody>
+    {specs.map(([k, v]) => (
+      <tr>
+        <td>{k}</td>
+        <td>{v}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  td {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  td:first-child {
+    color: var(--text-dim);
+    width: 40%;
+    padding-right: 16px;
+  }
+</style>

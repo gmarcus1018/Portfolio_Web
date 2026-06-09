@@ -1,0 +1,25 @@
+---
+// Breadcrumb.astro — terminal-style path indicator at the top of project pages.
+interface Props {
+  /** e.g. "usb-hub-v1" — the current page's slug shown in the breadcrumb */
+  current: string;
+}
+const { current } = Astro.props;
+---
+<div class="breadcrumb">
+  <a href="/projects/">~/projects</a> / {current}
+</div>
+
+<style>
+  .breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-dimmer);
+    margin-bottom: 24px;
+  }
+  .breadcrumb a {
+    color: var(--text-dim);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover { color: var(--accent); }
+</style>

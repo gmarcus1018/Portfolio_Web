@@ -1,0 +1,2 @@
+Drop your actual resume PDF here as `resume.pdf` and delete this file.
+The site links to /resume.pdf from the footer and resume page.

@@ -1,0 +1,36 @@
+---
+// ViewerGrid.astro — slot-based grid for embedded interactive viewers.
+// In a 2-up layout for schematic + PCB side by side, or full-width for 3D models.
+//
+// Usage:
+//   <ViewerGrid columns={2}>
+//     <Viewer label="Schematic">[ KiCanvas embed here ]</Viewer>
+//     <Viewer label="PCB">[ KiCanvas embed here ]</Viewer>
+//   </ViewerGrid>
+//
+// Once you have the actual KiCanvas <kicanvas-embed> tag or <model-viewer> tag,
+// drop it inside <Viewer>...</Viewer>.
+
+interface Props {
+  /** 1 = full width, 2 = side by side */
+  columns?: 1 | 2;
+}
+const { columns = 2 } = Astro.props;
+---
+<div class={`viewer-grid cols-${columns}`}>
+  <slot />
+</div>
+
+<style>
+  .viewer-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .viewer-grid.cols-1 { grid-template-columns: 1fr; }
+  .viewer-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+
+  @media (max-width: 720px) {
+    .viewer-grid.cols-2 { grid-template-columns: 1fr; }
+  }
+</style>

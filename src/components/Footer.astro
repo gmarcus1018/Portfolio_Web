@@ -1,0 +1,35 @@
+---
+// Footer.astro — site-wide footer with contact info.
+import { SITE } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="email">{SITE.email}</div>
+  <div class="links">
+    <a href={SITE.github} target="_blank" rel="noopener noreferrer">github</a>
+    <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href={SITE.resumeUrl}>resume.pdf</a>
+  </div>
+  <div class="copy">© {year} {SITE.name}</div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 80px;
+    padding: 32px;
+    text-align: center;
+    color: var(--text-dimmer);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .email { color: var(--text-dim); }
+  .links { margin-top: 8px; }
+  .links a {
+    color: var(--text-dim);
+    margin: 0 12px;
+    text-decoration: none;
+  }
+  .links a:hover { color: var(--accent); }
+  .copy { margin-top: 12px; font-size: 11px; color: var(--text-dimmer); }
+</style>

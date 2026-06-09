@@ -1,0 +1,49 @@
+---
+// HighlightGrid.astro — 2-column grid of engineering decision cards.
+// Pass an array of { num, title, body }.
+interface Highlight {
+  num: string;
+  title: string;
+  body: string;
+}
+interface Props {
+  items: Highlight[];
+}
+const { items } = Astro.props;
+---
+<div class="highlights">
+  {items.map((item) => (
+    <div class="card">
+      <div class="num">{item.num}</div>
+      <h3>{item.title}</h3>
+      <p class="dim">{item.body}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .card p { margin-bottom: 0; }
+
+  @media (max-width: 720px) {
+    .highlights { grid-template-columns: 1fr; }
+  }
+</style>

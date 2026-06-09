@@ -1,0 +1,51 @@
+---
+// Viewer.astro — wraps a single interactive viewer (KiCanvas, model-viewer, etc).
+// Renders a dashed-border placeholder if no slot content is provided.
+interface Props {
+  /** Caption shown above the viewer */
+  label: string;
+  /** Height in px (number) or any CSS height value (string). Defaults to 320. */
+  height?: number | string;
+}
+const { label, height = 320 } = Astro.props;
+const heightCss = typeof height === 'number' ? `${height}px` : height;
+---
+<figure class="viewer" style={`--viewer-height: ${heightCss}`}>
+  <div class="viewer-label mono">{label}</div>
+  <div class="viewer-body">
+    <slot>
+      <span class="placeholder">[ {label} — embed pending ]</span>
+    </slot>
+  </div>
+</figure>
+
+<style>
+  .viewer {
+    background: var(--bg-elev);
+    border: 1px dashed var(--border-bright);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0;
+  }
+  .viewer-label {
+    font-size: 11px;
+    color: var(--text-dimmer);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 10px 16px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .viewer-body {
+    height: var(--viewer-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .placeholder {
+    color: var(--text-dimmer);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  /* Make any embedded element fill the viewer body */
+  .viewer-body :global(> *) { width: 100%; height: 100%; }
+</style>

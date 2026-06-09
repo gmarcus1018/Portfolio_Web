@@ -1,0 +1,40 @@
+---
+// Callout.astro — emphasized note block, used for engineering judgment calls.
+interface Props {
+  /** small uppercase label at the top of the callout */
+  label?: string;
+  /** color theme — warm = orange (default), info = blue, success = green */
+  kind?: 'warm' | 'info' | 'success';
+}
+const { label = 'Note', kind = 'warm' } = Astro.props;
+---
+<div class={`callout ${kind}`}>
+  <div class="label">{label}</div>
+  <div class="body"><slot /></div>
+</div>
+
+<style>
+  .callout {
+    background: var(--bg-elev);
+    border-left: 3px solid var(--accent-warm);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+  .callout.info { border-left-color: var(--accent); }
+  .callout.success { border-left-color: var(--accent-green); }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-warm);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .callout.info .label { color: var(--accent); }
+  .callout.success .label { color: var(--accent-green); }
+
+  .body :global(p) { margin: 0; }
+  .body :global(p + p) { margin-top: 12px; }
+</style>
