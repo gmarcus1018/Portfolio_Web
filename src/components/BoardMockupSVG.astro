@@ -1,0 +1,119 @@
+---
+// BoardMockupSVG.astro
+// Visual placeholder that mimics what KiCanvas will render once the real
+// KiCad files are wired up. Drop the <kicanvas-embed> tag in place of this
+// component when the time comes.
+---
+<svg viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg" class="board-mockup">
+  <defs>
+    <pattern id="board-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="700" height="460" fill="url(#board-grid)"/>
+
+  {/* Board outline */}
+  <rect x="80" y="80" width="540" height="300" rx="8" fill="#003824" stroke="#1a5c3a" stroke-width="2"/>
+
+  {/* Ground pour hatch */}
+  <g opacity="0.35" stroke="#0a5536" stroke-width="0.5">
+    <line x1="100" y1="120" x2="600" y2="120"/>
+    <line x1="100" y1="160" x2="600" y2="160"/>
+    <line x1="100" y1="200" x2="600" y2="200"/>
+    <line x1="100" y1="240" x2="600" y2="240"/>
+    <line x1="100" y1="280" x2="600" y2="280"/>
+    <line x1="100" y1="320" x2="600" y2="320"/>
+    <line x1="100" y1="360" x2="600" y2="360"/>
+  </g>
+
+  {/* Central controller IC */}
+  <rect x="310" y="200" width="80" height="60" fill="#1a1a1a" stroke="#444" stroke-width="0.8"/>
+  <circle cx="316" cy="206" r="2" fill="#888"/>
+  <text x="350" y="234" font-family="monospace" font-size="8" fill="#888" text-anchor="middle">FE1.1s</text>
+
+  {/* IC pins */}
+  <g fill="#c08856">
+    <rect x="306" y="205" width="6" height="2"/><rect x="306" y="212" width="6" height="2"/>
+    <rect x="306" y="219" width="6" height="2"/><rect x="306" y="226" width="6" height="2"/>
+    <rect x="306" y="233" width="6" height="2"/><rect x="306" y="240" width="6" height="2"/>
+    <rect x="306" y="247" width="6" height="2"/><rect x="306" y="254" width="6" height="2"/>
+    <rect x="388" y="205" width="6" height="2"/><rect x="388" y="212" width="6" height="2"/>
+    <rect x="388" y="219" width="6" height="2"/><rect x="388" y="226" width="6" height="2"/>
+    <rect x="388" y="233" width="6" height="2"/><rect x="388" y="240" width="6" height="2"/>
+    <rect x="388" y="247" width="6" height="2"/><rect x="388" y="254" width="6" height="2"/>
+  </g>
+
+  {/* Differential pairs */}
+  <g fill="none" stroke="#c08856" stroke-width="2.5">
+    <path d="M 312 207 L 250 207 L 230 175 L 180 175"/>
+    <path d="M 312 213 L 245 213 L 225 181 L 180 181"/>
+    <path d="M 312 220 L 240 220 L 220 130 L 180 130"/>
+    <path d="M 312 226 L 235 226 L 215 136 L 180 136"/>
+    <path d="M 392 207 L 460 207 L 480 175 L 530 175"/>
+    <path d="M 392 213 L 465 213 L 485 181 L 530 181"/>
+    <path d="M 392 220 L 470 220 L 490 130 L 530 130"/>
+    <path d="M 392 226 L 475 226 L 495 136 L 530 136"/>
+  </g>
+
+  {/* USB-A ports */}
+  <g>
+    <rect x="108" y="120" width="74" height="32" fill="#5a5a5a" stroke="#222" stroke-width="0.8"/>
+    <rect x="115" y="127" width="60" height="18" fill="#1a1a1a"/>
+    <rect x="528" y="120" width="74" height="32" fill="#5a5a5a" stroke="#222" stroke-width="0.8"/>
+    <rect x="535" y="127" width="60" height="18" fill="#1a1a1a"/>
+    <rect x="108" y="165" width="74" height="32" fill="#5a5a5a" stroke="#222" stroke-width="0.8"/>
+    <rect x="115" y="172" width="60" height="18" fill="#1a1a1a"/>
+    <rect x="528" y="165" width="74" height="32" fill="#5a5a5a" stroke="#222" stroke-width="0.8"/>
+    <rect x="535" y="172" width="60" height="18" fill="#1a1a1a"/>
+  </g>
+
+  {/* Passives and ESD arrays */}
+  <g fill="#1a1a1a" stroke="#666" stroke-width="0.4">
+    <rect x="290" y="280" width="8" height="3"/><rect x="305" y="280" width="8" height="3"/>
+    <rect x="320" y="280" width="8" height="3"/><rect x="335" y="280" width="8" height="3"/>
+    <rect x="350" y="280" width="8" height="3"/><rect x="365" y="280" width="8" height="3"/>
+    <rect x="380" y="280" width="8" height="3"/><rect x="395" y="280" width="8" height="3"/>
+    <rect x="290" y="290" width="3" height="8"/><rect x="300" y="290" width="3" height="8"/>
+    <rect x="310" y="290" width="3" height="8"/>
+    <rect x="190" y="128" width="10" height="6"/><rect x="190" y="172" width="10" height="6"/>
+    <rect x="510" y="128" width="10" height="6"/><rect x="510" y="172" width="10" height="6"/>
+  </g>
+
+  {/* Crystal */}
+  <rect x="290" y="190" width="14" height="6" fill="#2a2a2a" stroke="#666" stroke-width="0.4"/>
+
+  {/* Vias */}
+  <g fill="#888">
+    <circle cx="260" cy="240" r="1.5"/><circle cx="280" cy="240" r="1.5"/>
+    <circle cx="300" cy="270" r="1.5"/><circle cx="400" cy="270" r="1.5"/>
+    <circle cx="420" cy="240" r="1.5"/><circle cx="440" cy="240" r="1.5"/>
+    <circle cx="200" cy="160" r="1.5"/><circle cx="500" cy="160" r="1.5"/>
+    <circle cx="350" cy="320" r="1.5"/><circle cx="370" cy="320" r="1.5"/>
+  </g>
+
+  {/* Silkscreen */}
+  <g font-family="monospace" font-size="6" fill="#d8d4c8">
+    <text x="145" y="115" text-anchor="middle">J1</text>
+    <text x="565" y="115" text-anchor="middle">J2</text>
+    <text x="145" y="208" text-anchor="middle">J3</text>
+    <text x="565" y="208" text-anchor="middle">J4</text>
+    <text x="350" y="195" text-anchor="middle">U1</text>
+    <text x="350" y="345" text-anchor="middle">USB 2.0 HUB · v1.0 · 2026 · GM</text>
+  </g>
+
+  {/* Mounting holes */}
+  <g fill="#1a1a1a" stroke="#888" stroke-width="1">
+    <circle cx="100" cy="100" r="4"/>
+    <circle cx="600" cy="100" r="4"/>
+    <circle cx="100" cy="360" r="4"/>
+    <circle cx="600" cy="360" r="4"/>
+  </g>
+</svg>
+
+<style>
+  .board-mockup {
+    width: 100%;
+    height: 100%;
+    max-width: 1000px;
+  }
+</style>
