@@ -1,0 +1,64 @@
+---
+// ExperienceCard.astro
+// Used for both the Experience and Leadership sections on the About page.
+// Same card structure throughout for visual consistency.
+interface Props {
+  company: string;
+  location: string;
+  dates: string;
+  role: string;
+  description: string;
+}
+const { company, location, dates, role, description } = Astro.props;
+---
+<div class="exp-card">
+  <div class="exp-head">
+    <h3>{company}</h3>
+    <div class="when mono">{location} · {dates}</div>
+  </div>
+  <div class="exp-role mono">{role}</div>
+  <p>{description}</p>
+</div>
+
+<style>
+  .exp-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 26px;
+  }
+  .exp-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .exp-head h3 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .exp-head .when {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .exp-role {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin: 0;
+    max-width: none;
+  }
+  @media (max-width: 800px) {
+    .exp-head { grid-template-columns: 1fr; }
+    .exp-head .when { text-align: left; }
+  }
+</style>

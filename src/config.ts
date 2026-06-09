@@ -6,8 +6,8 @@ export const SITE = {
   brand: 'grace.marcus',       // appears in the nav, terminal-style
   tagline: 'Hardware & Embedded Engineer',
   email: 'gracemarcus1018@gmail.com',
-  github: 'https://github.com/gracemarcus1018-blip',
-  githubUser: 'gracemarcus1018-blip',
+  github: 'https://github.com/gmarcus1018',
+  githubUser: 'gmarcus1018',
   linkedin: 'https://www.linkedin.com/in/REPLACE_WITH_YOUR_LINKEDIN/',
   resumeUrl: '/resume.pdf',    // drop your PDF in /public as resume.pdf
   // Used by Astro for sitemap + canonical URLs. Update once you have a domain.

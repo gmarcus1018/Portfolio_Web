@@ -75,7 +75,7 @@ h1 { font-size: clamp(32px, 5vw, 42px); line-height: 1.1; font-weight: 700; lett
 h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
 h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
 
-p { color: var(--text); max-width: 70ch; }
+p { color: var(--text); }
 p.dim { color: var(--text-dim); }
 
 /* Section label — the "// section" prefix that runs throughout the site */
