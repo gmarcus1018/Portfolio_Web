@@ -12,7 +12,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const flagship = projects.find((p) => p.data.featured) ?? projects[0];
 const others = projects.filter((p) => p.id !== flagship?.id);
 ---
-<BaseLayout title={SITE.name} description={`${SITE.name} — ${SITE.tagline}`}>
+<BaseLayout title={SITE.name} description={`${SITE.name}, ${SITE.tagline}`}>
 
   {/* ---------- Intro: identity left, info card right ---------- */}
   <section class="intro">

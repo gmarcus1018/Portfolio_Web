@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { title, description = SITE.tagline } = Astro.props;
-const fullTitle = title === SITE.name ? title : `${title} — ${SITE.name}`;
+const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 ---
 <!doctype html>
 <html lang="en">

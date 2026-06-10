@@ -1,7 +1,7 @@
 ---
-title: "Robot Assembly"
-tagline: "Multi-part assembly with constraint-based mating and detailed surface etching. Designed in SolidWorks."
-summary: "A multi-part mechanical assembly modeled in SolidWorks, demonstrating constraint-based mating across components and detailed surface etching as a manufacturing consideration."
+title: "Tabletop Robot Assembly"
+tagline: "A five-part SolidWorks assembly redesigned for the manufacturing tolerances the original couldn't survive."
+summary: "Final project for a technical drawing class. Rebuilt a poorly-printing reference model with DFM-aware geometry, calibrated to the school's FDM printers."
 
 order: 3
 featured: false
@@ -15,19 +15,91 @@ scope: "Solo"
 tags:
   - "SolidWorks"
   - "Assembly"
-  - "CAD"
-  - "Etching"
+  - "DFM"
+  - "3D Printing"
+  - "Iterative Design"
 
-description: "Multi-part robot assembly modeled in SolidWorks, with constraint-based mating and surface etching detail."
+description: "A five-part SolidWorks robot assembly redesigned with manufacturing in mind, calibrated for FDM printing constraints."
+
+heroImage: "/robot_img.png"
+heroAlt: "Rendered isometric view of the tabletop robot assembly"
 ---
 
 import Section from '../../components/Section.astro';
+import HighlightGrid from '../../components/HighlightGrid.astro';
 import Callout from '../../components/Callout.astro';
+import Viewer from '../../components/Viewer.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FilesList from '../../components/FilesList.astro';
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.1/model-viewer.min.js"></script>
 
 <Section label="summary" title="Overview">
-A multi-part assembly modeled in SolidWorks, demonstrating constraint-based mating across components and detailed surface etching. The project emphasized thinking about a design as an integrated whole rather than a collection of independent parts.
+As my final project for a technical drawing class, I was asked to model a five-part assembly in SolidWorks using the given reference of a tabletop cartoon robot.
+
+While this project was assigned as a simple rendering of a real-world object, it quickly became clear that more was needed. The reference model was poorly printed, and fell apart in my hands. The threaded joints hadn't survived the printing process, the surface detailing showed inconsistently, and some of the chamfered edges were too much for the school printers to handle. With the failings of the previous model in mind, I took the initiative to rebuild it with manufacturing in mind, keeping the spirit of the design in mind while correcting for the physical reality.
 </Section>
 
-<Callout label="Writeup in progress" kind="info">
-The detailed design walkthrough for this project is being written. Check back soon for rendered views, exploded assemblies, and notes on the mating constraint tree.
-</Callout>
+<Section label="engineering highlights" title="Design Decisions">
+  <HighlightGrid items={[
+    {
+      number: "01",
+      title: "Surface Detail Sizing",
+      body: "Face features, boot texture, and front details set at 0.3mm above the surface, calibrated for the school's 0.25mm-nozzle FDM printers. Large enough to register visually, small enough to read as subtle detailing rather than blocky relief."
+    },
+    {
+      number: "02",
+      title: "Mating Redesign: Pegs over Threads",
+      body: "The original used threaded mating that the FDM material couldn't hold. The printed assembly fell apart on first handling. Redesigned with long pegs and holes ~0.5mm oversized for a slip-fit (or glue-fit) assembly. The original design failed because it asked the material to do something it couldn't. The replacement asked it to do what it could."
+    },
+    {
+      number: "03",
+      title: "Chamfer Restraint",
+      body: "The original specified chamfered details on the face and foot treads. On the school's printers, those chamfers came out poorly. The geometry was below the printer's resolution to render cleanly. Removed them. The lost visual nuance wasn't worth the print quality cost."
+    },
+    {
+      number: "04",
+      title: "Splitting Legs from Body",
+      body: "Separated the legs and body into independent parts during design. Beyond meeting the assignment's five-part requirement, the split enabled iterative troubleshooting. Both parts had distinct detail issues, and printing them separately meant I could perfect one while continuing to revise the other without wasting material or print time on the finished half."
+    },
+  ]} />
+  <Callout label="Engineering judgment">
+    The biggest change: the redesigned mating system. Rather than asking the PLA to do something it struggled with, I switched to a more classic peg system. Easier to build and print, with an emphasis on long-term reliability. It's not a novel solution, but leveraged the material's advantages and disadvantages to position the build for success.
+  </Callout>
+</Section>
+
+<Section label="interactive" title="3D Assembly">
+  <p>Rotate, pan, and inspect the full five-part assembly. Models converted from native SolidWorks via STEP intermediate.</p>
+  <Viewer label="3D Assembly" height={500}>
+    <model-viewer
+      src="/robot.glb"
+      alt="Tabletop Robot Assembly"
+      auto-rotate
+      camera-controls
+      shadow-intensity="1"
+      exposure="0.35"
+      tone-mapping="commerce"
+    ></model-viewer>
+  </Viewer>
+</Section>
+
+<Section label="specifications" title="Specs">
+  <SpecTable specs={[
+    ["Part count", "5x SLDPRT + 1x SLDASM"],
+    ["Scale", "Tabletop, sized to reference model"],
+    ["Manufacturing", "FDM (school facility, 0.25mm nozzle)"],
+    ["Tooling", "SolidWorks 2018 (academic license)"],
+    ["Status", "Complete; printed and assembled"],
+  ]} />
+</Section>
+
+<Section label="downloads" title="Files">
+  <FilesList items={[
+    { name: "github.com/gmarcus1018/robot-assembly →", size: "repo", href: "https://github.com/gmarcus1018", external: true },
+  ]} />
+  <p class="dim">Individual SLDPRT files and STEP exports available on request.</p>
+</Section>
+
+<Section label="takeaway" title="What I Took From It">
+This project gave me the opportunity to work in a different branch of engineering than I usually focus on. With this experience under my belt, I was able to prove my ability to become a true end-to-end engineer, designing physical, mechanical components with reliability and manufacturability in mind.
+</Section>

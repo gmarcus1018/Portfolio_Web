@@ -30,6 +30,10 @@ const projects = defineCollection({
     // Repo + files
     repo: z.string().optional(),
 
+    // Hero image (optional). If absent, ProjectHero renders a styled placeholder.
+    heroImage: z.string().optional(),
+    heroAlt: z.string().optional(),
+
     // SEO / social
     description: z.string(),            // meta description
   }),

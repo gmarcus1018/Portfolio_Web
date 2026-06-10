@@ -9,7 +9,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <div class="container">
     <div class="section-label">// projects</div>
     <h1>Projects</h1>
-    <p class="lede">Selected hardware, FPGA, and CAD work — each page documents the design decisions, tradeoffs, and outcomes.</p>
+    <p class="lede">Selected hardware, FPGA, and CAD work. Each page documents the design decisions, tradeoffs, and outcomes.</p>
 
     <div class="project-grid">
       {projects.map((project) => <ProjectCard project={project} />)}
