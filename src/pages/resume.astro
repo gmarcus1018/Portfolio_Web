@@ -1,37 +1,102 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config';
+
+// Filename the resume saves AS when downloaded.
+// The actual file lives at /public/resume.pdf — this just controls the
+// name the recruiter sees in their downloads folder.
+const DOWNLOAD_AS = 'Grace_Marcus_Resume.pdf';
+
+// PDF Open Parameters appended to the embed URL.
+// These are HINTS to the browser's PDF viewer — Chrome/Firefox respect
+// most of them; Safari ignores most. The single-page resume doesn't need
+// the thumbnail navigation pane, so we ask the viewer to hide it.
+//   toolbar=1   — keep the toolbar (zoom, download, print)
+//   navpanes=0  — hide the side panel with page thumbnails
+//   zoom=100    — render at native size (avoids the upscale-pixelation
+//                 that fit-to-width caused on wide desktop screens).
+//                 Mobile is unaffected — most mobile browsers refuse to
+//                 render PDF embeds inline and fall back to the download
+//                 button regardless of zoom setting.
+const PDF_PARAMS = '#toolbar=1&navpanes=0&zoom=100';
 ---
 <BaseLayout title="Resume" description="Resume of Grace Marcus — hardware and embedded engineer.">
-  <div class="container">
-    <div class="section-label">// resume</div>
-    <h1>Resume</h1>
-
-    <p style="margin-top: 24px; color: var(--text-dim);">
-      <em>[Stub — HTML version of the resume will go here. For now you can download the PDF.]</em>
-    </p>
-
-    <div style="margin-top: 32px;">
-      <a class="download" href={SITE.resumeUrl}>↓ Download resume.pdf</a>
+  <section class="block resume-page">
+    <div class="header">
+      <div>
+        <div class="section-label">// resume</div>
+        <h1>Resume<span class="dot">.</span></h1>
+      </div>
+      <a class="btn-outline mono" href={SITE.resumeUrl} download={DOWNLOAD_AS}>
+        &darr; Download (PDF)
+      </a>
     </div>
-  </div>
+
+    <div class="pdf-viewer">
+      <embed src={`${SITE.resumeUrl}${PDF_PARAMS}`} type="application/pdf" />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .download {
+  .resume-page { padding-top: 64px; padding-bottom: 80px; }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: clamp(44px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0;
+  }
+  h1 .dot { color: var(--accent); }
+
+  /* Outline button — matches the visual language of homepage CTAs.
+     The solid-fill version lives on the About page CTA banner;
+     here on the Resume page itself, a quieter outline button fits. */
+  .btn-outline {
     display: inline-block;
     padding: 12px 20px;
-    background: var(--bg-elev);
+    background: transparent;
+    color: var(--accent);
     border: 1px solid var(--accent);
     border-radius: 6px;
-    color: var(--accent);
-    font-family: var(--font-mono);
     font-size: 14px;
     text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
   }
-  .download:hover {
+  .btn-outline:hover {
     background: var(--accent);
     color: var(--bg);
     text-decoration: none;
+  }
+
+  /* PDF viewer wrapper — clipped corners, dark frame, gives the embed
+     a deliberate container instead of dropping it raw on the page. */
+  .pdf-viewer {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 80vh;
+    min-height: 600px;
+  }
+  .pdf-viewer embed {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @media (max-width: 540px) {
+    .header { flex-direction: column; align-items: flex-start; }
+    .pdf-viewer { min-height: 480px; height: 70vh; }
   }
 </style>

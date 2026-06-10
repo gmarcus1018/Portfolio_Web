@@ -90,8 +90,22 @@ p.dim { color: var(--text-dim); }
 
 section { margin-bottom: 56px; }
 
+/* ---------- Layout primitive ----------
+   .block is the standard page-section container used across the site.
+   Caps width, centers in viewport, and gives consistent left/right margins.
+   Pages can compose their own padding on top of this (e.g., resume page
+   overrides top/bottom padding while inheriting left/right from here). */
+.block {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+
 /* Mobile */
 @media (max-width: 720px) {
   :root { --container-pad: 20px; }
   body { background-size: 24px 24px; }
+}
+@media (max-width: 540px) {
+  .block { padding-left: 20px; padding-right: 20px; }
 }

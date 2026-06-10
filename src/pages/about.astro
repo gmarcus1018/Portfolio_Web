@@ -303,11 +303,8 @@ const elsewhere = [
   .glance-row .v-sub  { color: var(--text-dim); font-size: 12px; }
 
   /* ---------- Standard content blocks ---------- */
-  .block {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 48px 32px;
-  }
+  /* .block container styles live in global.css.
+     The h2 letter-spacing tweak below is About-specific. */
   .block h2 {
     font-size: 28px;
     font-weight: 700;
@@ -506,6 +503,6 @@ const elsewhere = [
     .resume-cta-inner { grid-template-columns: 1fr; gap: 24px; padding: 40px 32px; }
   }
   @media (max-width: 540px) {
-    .intro, .block { padding-left: 20px; padding-right: 20px; }
+    .intro { padding-left: 20px; padding-right: 20px; }
   }
 </style>
