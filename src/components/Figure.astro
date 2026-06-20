@@ -1,0 +1,75 @@
+---
+// Figure.astro — captioned screenshot / image with a dark frame.
+// Renders a styled "pending" placeholder when no src is supplied yet, so the
+// scaffold reads as intentional rather than broken while assets are gathered.
+//
+// Usage:
+//   <Figure
+//     src="/servo-waveform.png"
+//     alt="ModelSim waveform of the servo sweep"
+//     caption="ModelSim: PWM output, FSM state, and angle counter across one sweep."
+//   />
+//
+// Drop the screenshot into public/ and point src at it (leading slash).
+interface Props {
+  /** Path to the image in public/, e.g. "/servo-waveform.png". Omit to render a placeholder. */
+  src?: string;
+  alt?: string;
+  /** Caption shown beneath the image. Also used as the placeholder hint. */
+  caption?: string;
+  /** Optional cap on image height (number = px, or any CSS value). */
+  maxHeight?: number | string;
+}
+const { src, alt = '', caption, maxHeight } = Astro.props;
+const mh = maxHeight
+  ? typeof maxHeight === 'number'
+    ? `${maxHeight}px`
+    : maxHeight
+  : undefined;
+---
+<figure class={`figure ${src ? '' : 'pending'}`}>
+  <div class="figure-frame">
+    {src
+      ? <img src={src} alt={alt} style={mh ? `max-height: ${mh};` : undefined} />
+      : <span class="placeholder mono">[ screenshot pending{caption ? `: ${caption}` : ''} ]</span>}
+  </div>
+  {caption && <figcaption class="mono">{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: 24px 0;
+  }
+  .figure-frame {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .figure.pending .figure-frame {
+    border-style: dashed;
+    border-color: var(--border-bright);
+    min-height: 200px;
+    padding: 24px;
+  }
+  .figure-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .placeholder {
+    color: var(--text-dimmer);
+    font-size: 13px;
+    text-align: center;
+    max-width: 60ch;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+</style>

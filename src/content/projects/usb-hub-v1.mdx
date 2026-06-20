@@ -8,7 +8,7 @@ featured: true
 discipline: "Hardware"
 
 projectNumber: "01"
-status: "v1.0 in fabrication"
+status: "v1.0 completed"
 statusKind: "active"
 scope: "Solo"
 
@@ -33,7 +33,7 @@ import SpecTable from '../../components/SpecTable.astro';
 import FilesList from '../../components/FilesList.astro';
 
 <Section label="summary" title="Overview">
-A four-port USB 2.0 hub built around the **[Controller IC]** in a compact form factor, intended as a portable demonstrator I can hand to interviewers. I owned the entire design cycle: requirements, part selection, schematic capture, 4-layer PCB layout with 96Ω controlled-impedance differential routing, ESD protection, vendor management, and a 3D-printed enclosure designed in FreeCAD.
+A four-port USB 2.0 hub built around the FE1.1s in a compact form, intended as a portable demonstrator I can hand to interviewers. I owned the entire design cycle: requirements, part selection, schematic capture, 4-layer PCB layout with 96Ω controlled-impedance differential routing, ESD protection, vendor management, and a 3D-printed enclosure designed in FreeCAD.
 </Section>
 
 <Section label="engineering highlights" title="Design Decisions">
@@ -99,9 +99,8 @@ A four-port USB 2.0 hub built around the **[Controller IC]** in a compact form f
 </Section>
 
 <Section label="next" title="What's Next">
-Once v1.0 returns from fab and assembly, I plan to:
+Now that 1.0 has been completed and tested well, I plan to:
 
-- Bench-test the design (eye diagrams on the differential pairs, current consumption, thermal behavior under sustained load on all four ports).
-- Finalize the FreeCAD enclosure based on real-board dimensions and tolerances.
-- Publish a v1.1 design log with measured results and any layout revisions.
+- Remove the EEPROM circuit, as custom designator strings are not supported by the FE1.1s
+- Design a 3D-printed enclosure that is more compact and better suited for portability
 </Section>

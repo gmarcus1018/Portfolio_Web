@@ -1,0 +1,139 @@
+---
+title: "Servo Motor Control"
+tagline: "A servo controller split across custom FPGA hardware and a soft-processor running C, synchronized by interrupts and verified in simulation before it touched the board."
+summary: "An FPGA servo controller pairing a custom VHDL PWM peripheral with a Nios II soft processor over the Avalon bus, synchronized by interrupts and verified in ModelSim before hardware bring-up."
+
+order: 2
+featured: false
+discipline: "Digital Design"
+
+projectNumber: "02"
+status: "Complete"
+statusKind: "complete"
+scope: "Solo"
+
+tags:
+  - "VHDL"
+  - "Nios II"
+  - "Avalon-MM"
+  - "Quartus"
+  - "ModelSim"
+  - "Embedded C"
+  - "FSM"
+
+description: "An FPGA servo motor controller: a custom VHDL PWM peripheral driven by a Nios II soft processor over the Avalon bus, with interrupt-driven firmware, verified in ModelSim."
+
+# heroImage: optional. Point at a screenshot to fill the hero; leave off for the styled placeholder.
+# heroAlt: ""
+---
+
+import Section from '../../components/Section.astro';
+import HighlightGrid from '../../components/HighlightGrid.astro';
+import Callout from '../../components/Callout.astro';
+import Viewer from '../../components/Viewer.astro';
+import Figure from '../../components/Figure.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FilesList from '../../components/FilesList.astro';
+
+<Section label="summary" title="Overview">
+This project is a servo motor controller built on an Intel Cyclone V FPGA, the DE1-SoC board. The goal was to drive a hobby servo precisely and let a user change its sweep limits on the fly, using a soft processor for the control logic and custom hardware for the timing.
+
+The system has two halves that meet over a bus. A custom peripheral, written in VHDL, generates the servo's control signal directly in hardware, and a Nios II soft processor runs the C firmware that decides where the servo should go. They communicate over the Avalon memory-mapped bus and stay in step through interrupts. Before any of it ran on the board, the hardware and its handshake with the processor were verified in ModelSim.
+</Section>
+
+<Section label="architecture" title="System Architecture">
+The design is assembled in Platform Designer. It includes a Nios II/Gen2 core, the custom servo peripheral, a top-level VHDL file, and parallel I/O blocks for the slide switches, pushbuttons, and seven-segment displays, all connected on the Avalon fabric. The processor is the bus master while the servo peripheral and the I/O blocks are slaves it reads and writes to.
+
+<Figure
+  src="/servo_processor.png"
+  alt="Platform Designer view of the Nios II system with the custom servo peripheral on the Avalon bus"
+  caption="Platform Designer: the Nios II core, the custom servo peripheral, and the switch, button, and display I/O on the Avalon bus."
+/>
+</Section>
+
+<Section label="hardware / vhdl" title="The Hardware: Custom Servo Peripheral">
+The servo peripheral is the custom hardware at the center of the project. A hobby servo expects a pulse roughly every 20 milliseconds, and the width of that pulse, between about 1 and 2 milliseconds, sets the arm's angle. The peripheral builds that signal from the 50 MHz system clock, with one counter rolls over every 20 milliseconds to define the frame, while a second counter decides how long the pulse stays high within each frame.
+
+On top of the pulse generator sits a state machine that makes the servo sweep. It steps the angle from one limit toward the other, and when it reaches an endpoint it enters a wait state and raises an interrupt to the processor. It holds there until the firmware responds, then reverses and sweeps back toward the other limit. The step size is fixed in the hardware, which sets how smoothly and how quickly the servo travels.
+
+The processor talks to the peripheral through two memory-mapped registers on the Avalon bus, one for each angle limit. Writing a register updates the limit and clears the interrupt to release the state machine.
+
+<Figure
+  caption="ModelSim: one full sweep. The PWM output, the state machine, and the angle counter, with an interrupt pulse at each endpoint."
+/>
+</Section>
+
+<Section label="software / c" title="The Software: Nios II Firmware">
+The firmware running on the Nios II is interrupt-driven. It sets the servo's starting limits, then waits for an interrupt triggered by the end of the motor sweep.
+
+The main interrupt handler responds to the servo peripheral. When the state machine reaches an endpoint and raises its interrupt, this handler reloads the angle registers, which both acknowledges the interrupt and sends the servo back the other way. A second handler responds to the pushbuttons. Pressing a key reads the current value off the slide switches and commits it as either the new upper or lower limit, so the sweep range can be changed live while the servo is running.
+
+User-facing values stay in degrees. A small conversion routine maps an angle from 45 to 135 degrees into the pulse-width count the hardware expects, and clamps anything outside that range so an invalid angle can never reach the peripheral. The current limits are shown on the seven-segment displays.
+</Section>
+
+<Section label="engineering highlights" title="Design Decisions">
+  <HighlightGrid items={[
+    {
+      num: "01",
+      title: "The Servo State Machine",
+      body: "The servo motor is controlled by a state machine, with states dedicated to each sweep direction and sweep end. The state machine is the true controller of the motor: organizing how and when to send the PWM signal."
+    },
+    {
+      num: "02",
+      title: "Interrupt-Driven Handshake",
+      body: "Control is split cleanly across hardware and software. The state machine sweeps to an endpoint, raises an interrupt, and waits. The handler reloads the limits, and that register write releases the machine into the next sweep. Neither side polls the other, so the processor is free between interrupts instead of spinning."
+    },
+    {
+      num: "03",
+      title: "Built to Be Simulated",
+      body: "The timing constants are parameterized so the same RTL runs at true 20 millisecond hardware timing but collapses to a handful of clock cycles in simulation. A sweep that takes seconds on the board is visible in a 100 nanosecond ModelSim run, which made the state machine and the handshake observable before any hardware was involved."
+    },
+    {
+      num: "04",
+      title: "Degrees in Software, Counts in Hardware",
+      body: "The hardware works in raw clock counts; the firmware speaks degrees. A conversion layer maps 45 to 135 degrees onto the pulse-width range and clamps out-of-range input, so the human-facing interface is clean and an invalid angle can never reach the peripheral."
+    },
+  ]} />
+
+  <Callout label="Engineering judgment">
+    Spending ample time simulating is the key in catching mistakes in this type of project. The more problems caught in ModelSim, the less time you'll spend murdering innocent servos. This project contains code both setting up and running the simulation automatically, with waveforms called, color-coded, and plotted for reading them fast and catching problems easily.
+  </Callout>
+</Section>
+
+<Section label="demo" title="Hardware in Action">
+  <p class="dim">The servo running on the DE1-SoC under firmware control, sweeping between its configured limits.</p>
+  <Viewer label="Demo: Servo on Hardware" height={480}>
+    <video
+      src="/servo_control.mp4"
+      poster="/servo_control_poster.jpg"
+      controls
+      playsinline
+      preload="metadata"
+      style="object-fit: contain; background: var(--bg);"
+    ></video>
+  </Viewer>
+</Section>
+
+<Section label="specifications" title="Specs">
+  <SpecTable specs={[
+    ["Target", "Intel Cyclone V (5CSEMA5F31C7), DE1-SoC"],
+    ["Processor", "Nios II/Gen2 soft core (Platform Designer)"],
+    ["Custom peripheral", "Servo PWM controller, Avalon-MM slave"],
+    ["PWM", "20ms frame, 1 to 2ms pulse, 50 MHz clock"],
+    ["Control interface", "Two mapped registers (min/max angle), IRQ on sweep end"],
+    ["Languages", "VHDL (hardware), C (firmware)"],
+    ["Tooling", "Quartus Prime, Platform Designer, ModelSim, Nios II SBT"],
+    ["Status", "Complete; verified in simulation and on hardware"],
+  ]} />
+</Section>
+
+<Section label="downloads" title="Files">
+  <FilesList items={[
+    { name: "github.com/gmarcus1018/servo-control →", size: "repo", href: "https://github.com/gmarcus1018", external: true },
+  ]} />
+  <p class="dim">VHDL source, the Nios II firmware, and the ModelSim testbench live in the repo.</p>
+</Section>
+
+<Section label="takeaway" title="What I Took From It">
+This project was a great way to practice my VHDL work end-to-end. Writing the VHDL code itself, creating the processor, making a testbench, simulating, and writing the software, it gives the full scale of what this type of FPGA implementation entails.
+</Section>
