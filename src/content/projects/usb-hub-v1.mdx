@@ -21,6 +21,9 @@ tags:
   - "DFM"
   - "FreeCAD"
 
+heroImage: "/usbhub.jpeg"
+heroAlt: "Picture of an assembled USB hub board"
+
 description: "A four-port USB 2.0 hub designed end-to-end in KiCad. 4-layer PCB with 96Ω controlled-impedance differential routing, ESD protection, and a 3D-printed enclosure."
 ---
 
@@ -67,14 +70,37 @@ A four-port USB 2.0 hub built around the FE1.1s in a compact form, intended as a
 
 <Section label="interactive" title="Schematic & Board">
   <p class="dim">Pan, zoom, and inspect the actual design files below.</p>
-
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.1/model-viewer.min.js"></script>
+  <script type="module" src="/kicanvas.js"></script>
   <ViewerGrid columns={2}>
-    <Viewer label="KiCanvas: Schematic" />
-    <Viewer label="KiCanvas: PCB Layout" />
+    <Viewer label="KiCanvas: Schematic">
+        <kicanvas-embed 
+          src="/usbhub.kicad_sch" 
+          controls="basic"
+          theme="kicad">
+        </kicanvas-embed>
+    </Viewer>
+    <Viewer label="KiCanvas: PCB Layout">
+      <kicanvas-embed 
+        src="/usbhub.kicad_pcb" 
+        controls="basic"
+        theme="kicad">
+      </kicanvas-embed>
+    </Viewer>
   </ViewerGrid>
 
   <div style="margin-top: 16px;">
-    <Viewer label="3D Board Render" height={360} />
+    <Viewer label="3D Board Render" height={360}>
+      <model-viewer
+        src="/usbhub.glb"
+        alt="USB Hub Board Render"
+        auto-rotate
+        camera-controls
+        shadow-intensity="1"
+        exposure="0.30"
+        tone-mapping="commerce"
+      ></model-viewer>
+    </Viewer>
   </div>
 </Section>
 
@@ -86,7 +112,7 @@ A four-port USB 2.0 hub built around the FE1.1s in a compact form, intended as a
     ["Differential impedance", "96Ω ±10%"],
     ["Per-port current", "500 mA"],
     ["Tooling", "KiCad 8.x, FreeCAD"],
-    ["Status", "v1.0 in fabrication"],
+    ["Status", "v1.0 completed"],
   ]} />
 </Section>
 
@@ -94,7 +120,7 @@ A four-port USB 2.0 hub built around the FE1.1s in a compact form, intended as a
   <FilesList items={[
     { name: "schematic.pdf", size: "—", href: "#" },
     { name: "bom.csv", size: "—", href: "#" },
-    { name: "github.com/gmarcus1018/usb-hub →", size: "repo", href: "https://github.com/gmarcus1018", external: true },
+    { name: "github.com/gmarcus1018/USBHUB →", size: "repo", href: "https://github.com/gmarcus1018/USBHUB", external: true },
   ]} />
 </Section>
 

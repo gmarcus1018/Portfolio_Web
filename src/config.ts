@@ -23,12 +23,12 @@ export const NAV = [
 // Info card on the homepage — edit values here.
 // Visible-text-only; no layout in this object.
 export const INFO = {
-  status:    { label: 'status',    value: 'available',                tone: 'green' },
-  clearance: { label: 'clearance', value: 'eligible (Secret)',        tone: 'warm'  },
-  seeking:   { label: 'seeking',   value: 'hardware / embedded',      tone: 'plain' },
-  sector:    { label: 'sector',    value: 'defense / gov',            tone: 'plain' },
-  location:  { label: 'location',  value: 'open',                     tone: 'plain' },
-  graduated: { label: 'graduated', value: 'RIT · 2026',               tone: 'plain' },
+  status:    { label: 'status',    value: 'available',                                tone: 'green' },
+  clearance: { label: 'clearance', value: 'eligible (Secret)',                        tone: 'warm'  },
+  seeking:   { label: 'seeking',   value: 'hardware / embedded',                      tone: 'plain' },
+  sector:    { label: 'skills',    value: 'KiCad, Altium, Quartus, Python',           tone: 'plain' },
+  location:  { label: 'location',  value: 'open',                                     tone: 'plain' },
+  graduated: { label: 'graduated', value: 'RIT · 2026',                               tone: 'plain' },
 } as const;
 
 // "Now" banner on homepage — update freely (signals an active engineer).
