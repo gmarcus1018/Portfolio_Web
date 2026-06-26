@@ -21,6 +21,9 @@ tags:
   - "Embedded C"
   - "FSM"
 
+heroImage: "/state_machine.png"
+heroAlt: "Diagram of the project's base state machine"
+
 description: "An FPGA servo motor controller: a custom VHDL PWM peripheral driven by a Nios II soft processor over the Avalon bus, with interrupt-driven firmware, verified in ModelSim."
 
 # heroImage: optional. Point at a screenshot to fill the hero; leave off for the styled placeholder.
@@ -59,7 +62,9 @@ On top of the pulse generator sits a state machine that makes the servo sweep. I
 The processor talks to the peripheral through two memory-mapped registers on the Avalon bus, one for each angle limit. Writing a register updates the limit and clears the interrupt to release the state machine.
 
 <Figure
-  caption="ModelSim: one full sweep. The PWM output, the state machine, and the angle counter, with an interrupt pulse at each endpoint."
+  src="/waveform.png"
+  alt="Modelsim simulation showing one full sweep of the motor."
+  caption="ModelSim: one full sweep showing the angle counts, present states, interrupt and writes."
 />
 </Section>
 
@@ -129,7 +134,7 @@ User-facing values stay in degrees. A small conversion routine maps an angle fro
 
 <Section label="downloads" title="Files">
   <FilesList items={[
-    { name: "github.com/gmarcus1018/servo-control →", size: "repo", href: "https://github.com/gmarcus1018", external: true },
+    { name: "github.com/gmarcus1018/Servo-Control →", size: "repo", href: "https://github.com/gmarcus1018/Servo-Control", external: true },
   ]} />
   <p class="dim">VHDL source, the Nios II firmware, and the ModelSim testbench live in the repo.</p>
 </Section>
