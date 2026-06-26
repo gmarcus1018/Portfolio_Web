@@ -55,7 +55,7 @@ The design is assembled in Platform Designer. It includes a Nios II/Gen2 core, t
 </Section>
 
 <Section label="hardware / vhdl" title="The Hardware: Custom Servo Peripheral">
-The servo peripheral is the custom hardware at the center of the project. A hobby servo expects a pulse roughly every 20 milliseconds, and the width of that pulse, between about 1 and 2 milliseconds, sets the arm's angle. The peripheral builds that signal from the 50 MHz system clock, with one counter rolls over every 20 milliseconds to define the frame, while a second counter decides how long the pulse stays high within each frame.
+The servo peripheral is the custom hardware at the center of the project. A hobby servo expects a pulse roughly every 20 milliseconds, and the width of that pulse, between about 1 and 2 milliseconds, sets the arm's angle. The peripheral builds that signal from the 50 MHz system clock, with one counter rolling over every 20 milliseconds to define the frame, while a second counter decides how long the pulse stays high within each frame.
 
 On top of the pulse generator sits a state machine that makes the servo sweep. It steps the angle from one limit toward the other, and when it reaches an endpoint it enters a wait state and raises an interrupt to the processor. It holds there until the firmware responds, then reverses and sweeps back toward the other limit. The step size is fixed in the hardware, which sets how smoothly and how quickly the servo travels.
 
