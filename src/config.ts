@@ -8,7 +8,7 @@ export const SITE = {
   email: 'gracemarcus1018@gmail.com',
   github: 'https://github.com/gmarcus1018',
   githubUser: 'gmarcus1018',
-  linkedin: 'https://www.linkedin.com/in/REPLACE_WITH_YOUR_LINKEDIN/',
+  linkedin: 'https://www.linkedin.com/in/grace-marcus-3a49b1189',
   resumeUrl: '/resume.pdf',    // drop your PDF in /public as resume.pdf
   // Used by Astro for sitemap + canonical URLs. Update once you have a domain.
   url: 'https://gracemarcus.pages.dev',
@@ -32,4 +32,4 @@ export const INFO = {
 } as const;
 
 // "Now" banner on homepage — update freely (signals an active engineer).
-export const NOW = 'USB hub v1.0 returning from fab';
+export const NOW = 'USB hub v1.0 housing in development';

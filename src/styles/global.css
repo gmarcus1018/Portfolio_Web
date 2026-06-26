@@ -60,6 +60,16 @@ main { flex: 1; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+.footer-email {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+.footer-email:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 ::selection { background: var(--accent); color: var(--bg); }
 
 /* Container — reused on every page */
