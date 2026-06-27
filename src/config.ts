@@ -11,7 +11,7 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/grace-marcus-3a49b1189',
   resumeUrl: '/resume.pdf',    // drop your PDF in /public as resume.pdf
   // Used by Astro for sitemap + canonical URLs. Update once you have a domain.
-  url: 'https://gracemarcus.pages.dev',
+  url: 'https://gracemarcus.workers.dev',
 } as const;
 
 export const NAV = [
