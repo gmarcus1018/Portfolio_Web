@@ -59,7 +59,7 @@ A four-port USB 2.0 hub built around the FE1.1s in a compact form, intended as a
     {
       num: "04",
       title: "Layer Stackup",
-      body: "4 layers: signal / GND / PWR / signal. Diff pairs referenced to solid ground throughout. The only honest choice once impedance was non-negotiable."
+      body: "4 layers: PWR / GND / GND / PWR. Diff pairs referenced to solid ground throughout. The only honest choice once impedance was non-negotiable."
     },
   ]} />
 
@@ -108,10 +108,10 @@ A four-port USB 2.0 hub built around the FE1.1s in a compact form, intended as a
   <SpecTable specs={[
     ["USB standard", "USB 2.0 High-Speed (480 Mbps)"],
     ["Downstream ports", "4"],
-    ["Layers", "4 (signal / GND / PWR / signal)"],
+    ["Layers", "4 (PWR / GND / GND / PWR)"],
     ["Differential impedance", "96Ω ±10%"],
     ["Per-port current", "500 mA"],
-    ["Tooling", "KiCad 8.x, FreeCAD"],
+    ["Tooling", "KiCad 10.x, FreeCAD"],
     ["Status", "v1.0 completed"],
   ]} />
 </Section>
